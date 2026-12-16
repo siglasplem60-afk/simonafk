@@ -1,0 +1,6 @@
+seu-repo/
+├── .github/
+│   └── workflows/
+│       └── bot.yml
+├── bot.js              ← item 1
+└── package.json        ← item 3 (aqui)   
