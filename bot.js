@@ -5,7 +5,7 @@ function createBot() {
         host: 'bedrock.ceu.gg',
         port: 22009,
         username: 'BotSimon',
-        version: false
+        version: 21.1
     });
 
     // ─── FIX: tick_end para Paper 26.3+ ───
