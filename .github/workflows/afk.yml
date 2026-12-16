@@ -3,22 +3,25 @@ name: Minecraft NPC Bot 24/7
 on:
   push:
     branches: [ main ]
-  workflow_dispatch: # Permite encender el NPC de forma manual desde el panel web
+  workflow_dispatch:
+  schedule:
+    - cron: '0 */4 * * *'
 
 jobs:
   run-bot:
     runs-on: ubuntu-latest
+    timeout-minutes: 360
     steps:
-    - name: Clonar repositorio
+    - name: Clonar repositório
       uses: actions/checkout@v4
 
     - name: Configurar Node.js
       uses: actions/setup-node@v4
       with:
-        node-version: 18
+        node-version: 22
 
-    - name: Instalar dependencias de Mineflayer
+    - name: Instalar dependências
       run: npm install mineflayer
 
-    - name: Ejecutar script del NPC
-      run: node bot.js
+    - name: Executar bot
+      run: node bot.js   
